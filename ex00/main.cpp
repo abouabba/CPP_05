@@ -1,16 +1,20 @@
 # include "Bureaucrat.hpp"
 
+
 int main()
 {
-    Bureaucrat a("Alice", 10);
-    std::cout << a.getName() << " has grade " << a.getGrade() << std::endl;
+    try
+    {
+        Bureaucrat a("Alice", 3);
+        std::cout << a << std::endl;
 
-    Bureaucrat b(a);
-    std::cout << b.getName() << " has grade " << b.getGrade() << std::endl;
+        a.incrementGrade();
+        std::cout << a << std::endl;
 
-    Bureaucrat c("Charlie", 42);
-    c = a;
-    std::cout << c.getName() << " has grade " << c.getGrade() << std::endl;
-
-    return 0;
+        a.incrementGrade(); // غادي ترمي exception
+    }
+    catch (std::exception &e)
+    {
+        std::cout << "Exception: " << e.what() << std::endl;
+    }
 }
