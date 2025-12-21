@@ -11,7 +11,7 @@ int main()
         a.incrementGrade();
         std::cout << a << std::endl;
 
-        a.incrementGrade(); // غادي ترمي exception
+        a.incrementGrade();
     }
     catch (std::exception &e)
     {
