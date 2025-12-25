@@ -1,11 +1,17 @@
 #include "AForm.hpp"
+#include "Bureaucrat.hpp"
 
 AForm::AForm(const std::string& name, int gradeSign, int gradeExecute)
     : name(name),
       isSigned(false),
       gradeToSign(gradeSign),
       gradeToExecute(gradeExecute)
-{}
+{
+    if (gradeSign < 1 || gradeExecute < 1)
+        throw GradeTooHighException();
+    if (gradeSign > 150 || gradeExecute > 150)
+        throw GradeTooLowException();
+}
 
 AForm::AForm(const AForm& other)
     : name(other.name),
@@ -24,32 +30,64 @@ AForm& AForm::operator=(const AForm& other)
 AForm::~AForm() {}
 
 std::string AForm::getName() const {
-    return this->name;
+    return name;
 }
 
 bool AForm::getIsSigned() const {
-    return this->isSigned;
+    return isSigned;
 }
 
 int AForm::getGradeToSign() const {
-    return this->gradeToSign;
+    return gradeToSign;
 }
 
 int AForm::getGradeToExecute() const {
-    return this->gradeToExecute;
+    return gradeToExecute;
 }
 
-std::ostream& operator<<(std::ostream& out, const AForm& b)
+void AForm::beSigned(const Bureaucrat& b)
 {
-    out << b.getName() << ", AForm " << b.getIsSigned()
-        << b.getGradeToSign() << b.getGradeToExecute() <<".";
+    if (b.getGrade() > gradeToSign)
+        throw GradeTooLowException();
+    isSigned = true;
+}
+
+void AForm::execute(const Bureaucrat& executor) const
+{
+    if (!isSigned)
+        throw NotSignedException();
+    if (executor.getGrade() > gradeToExecute)
+        throw GradeTooLowException();
+
+    executeAction();
+}
+
+const char* AForm::GradeTooHighException::what() const throw()
+{
+    return "Grade too high";
+}
+
+const char* AForm::GradeTooLowException::what() const throw()
+{
+    return "Grade too low";
+}
+
+const char* AForm::NotSignedException::what() const throw()
+{
+    return "Form not signed";
+}
+
+
+std::ostream& operator<<(std::ostream& out, const AForm& f)
+{
+    out << "Form " << f.getName();
+    if (f.getIsSigned())
+        out << " | signed: yes";
+    else
+        out << " | signed: no";
+
+    out << " | grade to sign: " << f.getGradeToSign()
+        << " | grade to execute: " << f.getGradeToExecute();
+
     return out;
 }
-
-void AForm::beSigned(const Bureaucrat& b) {
-    if (b.getGrade() <= gradeToSign)
-        isSigned = true;
-    else
-        throw GradeTooLowException();
-}
-

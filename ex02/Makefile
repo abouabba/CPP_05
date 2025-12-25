@@ -1,7 +1,7 @@
 CC = c++
 CFLAGS = -Wall -Wextra -Werror -std=c++98
 NAME = Form
-SRCS = Bureaucrat.cpp main.cpp Form.cpp
+SRCS = Bureaucrat.cpp main.cpp AForm.cpp
 HEADRS = Bureaucrat.hpp Form.hpp
 OBGS = ${SRCS:.cpp=.o}
 

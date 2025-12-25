@@ -1,5 +1,5 @@
 #include "Bureaucrat.hpp"
-#include "Form.hpp"
+#include "AForm.hpp"
 #include <iostream>
 
 int main()
@@ -8,7 +8,7 @@ int main()
     try
     {
         Bureaucrat alice("Alice", 5);
-        Form tax("TaxForm", 10, 20);
+        AForm tax("TaxForm", 10, 20);
 
         std::cout << alice << std::endl;
         std::cout << tax << std::endl;
@@ -26,7 +26,7 @@ int main()
     try
     {
         Bureaucrat bob("Bob", 50);
-        Form secret("SecretForm", 10, 10);
+        AForm secret("SecretForm", 10, 10);
 
         std::cout << bob << std::endl;
         std::cout << secret << std::endl;
@@ -40,10 +40,10 @@ int main()
         std::cout << "Exception caught in main: " << e.what() << std::endl;
     }
 
-    std::cout << "\n===== TEST 3: Invalid form grades =====" << std::endl;
+    std::cout << "\n===== TEST 3: Invalid Form grades =====" << std::endl;
     try
     {
-        Form invalid("InvalidForm", 0, 200);
+        AForm invalid("InvalidForm", 0, 200);
     }
     catch (std::exception &e)
     {
