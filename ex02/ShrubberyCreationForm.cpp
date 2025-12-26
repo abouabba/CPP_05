@@ -1,12 +1,37 @@
-# include "ShrubberyCreationForm.hpp"
+#include "ShrubberyCreationForm.hpp"
 
-ShrubberyCreationForm::ShrubberyCreationForm(std::string target) {
+ShrubberyCreationForm::ShrubberyCreationForm(const std::string& target)
+    : AForm("ShrubberyCreationForm", 145, 137), target(target)
+{}
 
-    AForm::gradeToSign = 145;
-    AForm::getGradeToExecute = 137;
-    std::ifstream file = target + "_shrubbery";
-    if (file.is)
-    {
-        
-    }
+ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm& other)
+    : AForm(other), target(other.target)
+{}
+
+ShrubberyCreationForm&
+ShrubberyCreationForm::operator=(const ShrubberyCreationForm& other)
+{
+    if (this != &other)
+        this->target = other.target;
+    return *this;
+}
+
+ShrubberyCreationForm::~ShrubberyCreationForm() {}
+
+void ShrubberyCreationForm::executeAction() const
+{
+    std::ofstream file((target + "_shrubbery").c_str());
+    if (!file)
+        return;
+
+    file <<
+        "       _-_\n"
+        "    /`     `\\\n"
+        "   |  .-. .-.|\n"
+        "   |  | | | ||\n"
+        "   |  |_| |_| \\\n"
+        "    \\         /\n"
+        "     `-.___.-'\n";
+
+    file.close();
 }

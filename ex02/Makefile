@@ -1,8 +1,8 @@
 CC = c++
 CFLAGS = -Wall -Wextra -Werror -std=c++98
 NAME = Form
-SRCS = Bureaucrat.cpp main.cpp AForm.cpp
-HEADRS = Bureaucrat.hpp Form.hpp
+SRCS = AForm.cpp  Bureaucrat.cpp  main.cpp  ShrubberyCreationForm.cpp RobotomyRequestForm.cpp PresidentialPardonForm.cpp
+HEADRS = Bureaucrat.hpp Form.hpp  ShrubberyCreationForm.hpp RobotomyRequestForm.hpp  PresidentialPardonForm.hpp
 OBGS = ${SRCS:.cpp=.o}
 
 all: ${NAME}
