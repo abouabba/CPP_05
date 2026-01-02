@@ -6,7 +6,10 @@ Form::Form(const std::string& name, int gradeSign, int gradeExecute)
       gradeToSign(gradeSign),
       gradeToExecute(gradeExecute)
 {
-    // blati onji liha
+    if (gradeSign < 1 || gradeExecute < 1)
+        throw GradeTooHighException();
+    if (gradeSign > 150 || gradeExecute > 150)
+        throw GradeTooLowException();
 }
 
 Form::Form(const Form& other)
@@ -41,12 +44,15 @@ int Form::getGradeToExecute() const {
     return this->gradeToExecute;
 }
 
-std::ostream& operator<<(std::ostream& out, const Form& b)
+std::ostream& operator<<(std::ostream& out, const Form& f)
 {
-    out << b.getName() << ", Form " << b.getIsSigned()
-        << b.getGradeToSign() << b.getGradeToExecute() <<".";
+    out << "Form " << f.getName()
+        << " | signed: " << (f.getIsSigned() ? "yes" : "no")
+        << " | grade to sign: " << f.getGradeToSign()
+        << " | grade to execute: " << f.getGradeToExecute();
     return out;
 }
+
 
 void Form::beSigned(const Bureaucrat& b) {
     if (b.getGrade() <= gradeToSign)
@@ -55,3 +61,12 @@ void Form::beSigned(const Bureaucrat& b) {
         throw GradeTooLowException();
 }
 
+const char* Form::GradeTooHighException::what() const throw()
+{
+    return "Grade too high";
+}
+
+const char* Form::GradeTooLowException::what() const throw()
+{
+    return "Grade too low";
+}

@@ -35,5 +35,5 @@ AForm* Intern::makeForm(const std::string& name, const std::string& target)
     }
 
     std::cout << "Intern cannot create form: " << name << std::endl;
-    return NULL;
+    return NULL; // trhow
 }

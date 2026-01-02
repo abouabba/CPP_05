@@ -8,8 +8,7 @@ ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm& other)
     : AForm(other), target(other.target)
 {}
 
-ShrubberyCreationForm&
-ShrubberyCreationForm::operator=(const ShrubberyCreationForm& other)
+ShrubberyCreationForm& ShrubberyCreationForm::operator=(const ShrubberyCreationForm& other)
 {
     if (this != &other)
         this->target = other.target;
@@ -24,14 +23,14 @@ void ShrubberyCreationForm::executeAction() const
     if (!file)
         return;
 
-    file <<
-        "       _-_\n"
-        "    /`     `\\\n"
-        "   |  .-. .-.|\n"
-        "   |  | | | ||\n"
-        "   |  |_| |_| \\\n"
-        "    \\         /\n"
-        "     `-.___.-'\n";
+        file <<
+        "      /\\      \n"
+        "     /**\\     \n"
+        "    /****\\    \n"
+        "   /******\\   \n"
+        "  /********\\  \n"
+        "      ||      \n"
+        "      ||      \n";
 
     file.close();
 }

@@ -1,17 +1,17 @@
-CC = c++
+CXX = c++
 CFLAGS = -Wall -Wextra -Werror -std=c++98
 NAME = Form
-SRCS = AForm.cpp  Bureaucrat.cpp  main.cpp  ShrubberyCreationForm.cpp RobotomyRequestForm.cpp PresidentialPardonForm.cpp
+SRCS = Bureaucrat.cpp AForm.cpp    main.cpp  ShrubberyCreationForm.cpp RobotomyRequestForm.cpp PresidentialPardonForm.cpp
 HEADRS = Bureaucrat.hpp Form.hpp  ShrubberyCreationForm.hpp RobotomyRequestForm.hpp  PresidentialPardonForm.hpp
 OBGS = ${SRCS:.cpp=.o}
 
 all: ${NAME}
 
 ${NAME}: ${OBGS}
-	${CC} ${CFLAGS} -o ${NAME} ${OBGS}
+	${CXX} ${CFLAGS} -o ${NAME} ${OBGS}
 
 %.o: %.cpp ${HEADRS}
-	${CC} ${CFLAGS} -c $< -o $@
+	${CXX} ${CFLAGS} -c $< -o $@
 
 clean:
 	rm -rf ${OBGS}
