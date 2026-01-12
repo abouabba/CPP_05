@@ -80,14 +80,8 @@ const char* AForm::NotSignedException::what() const throw()
 
 std::ostream& operator<<(std::ostream& out, const AForm& f)
 {
-    out << "Form " << f.getName();
-    if (f.getIsSigned())
-        out << " | signed: yes";
-    else
-        out << " | signed: no";
-
-    out << " | grade to sign: " << f.getGradeToSign()
+    out << "Form " << f.getName() << "| signed: " << (f.getIsSigned() ? "yes" : "no")
+        << " | grade to sign: " << f.getGradeToSign()
         << " | grade to execute: " << f.getGradeToExecute();
-
     return out;
 }

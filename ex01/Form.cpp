@@ -53,7 +53,6 @@ std::ostream& operator<<(std::ostream& out, const Form& f)
     return out;
 }
 
-
 void Form::beSigned(const Bureaucrat& b) {
     if (b.getGrade() <= gradeToSign)
         isSigned = true;

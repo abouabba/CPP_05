@@ -5,8 +5,8 @@
 #include <iostream>
 
 Intern::Intern() {}
-Intern::Intern(const Intern&) {}
-Intern& Intern::operator=(const Intern&) { return *this; }
+Intern::Intern(const Intern& other) {}
+Intern& Intern::operator=(const Intern& other) { return *this; }
 Intern::~Intern() {}
 
 AForm* Intern::makeForm(const std::string& name, const std::string& target)
@@ -20,9 +20,15 @@ AForm* Intern::makeForm(const std::string& name, const std::string& target)
 
     AForm* (*constructors[3])(const std::string&) =
     {
-        [](const std::string& t) -> AForm* { return new ShrubberyCreationForm(t); },
-        [](const std::string& t) -> AForm* { return new RobotomyRequestForm(t); },
-        [](const std::string& t) -> AForm* { return new PresidentialPardonForm(t); }
+        [](const std::string& t) -> AForm* {
+            return new ShrubberyCreationForm(t);
+        },
+        [](const std::string& t) -> AForm* {
+            return new RobotomyRequestForm(t);
+        },
+        [](const std::string& t) -> AForm* {
+            return new PresidentialPardonForm(t);
+        }
     };
 
     for (int i = 0; i < 3; i++)
@@ -35,5 +41,5 @@ AForm* Intern::makeForm(const std::string& name, const std::string& target)
     }
 
     std::cout << "Intern cannot create form: " << name << std::endl;
-    return NULL; // trhow
+    return NULL;
 }
