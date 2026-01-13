@@ -14,9 +14,7 @@ class PresidentialPardonForm : public AForm
         PresidentialPardonForm(const PresidentialPardonForm& other);
         PresidentialPardonForm& operator=(const PresidentialPardonForm& other);
         ~PresidentialPardonForm();
-
-    protected:
-        void executeAction() const;
+        void execute(const Bureaucrat& executor) const;
 };
 
 #endif

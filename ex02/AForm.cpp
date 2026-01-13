@@ -58,8 +58,6 @@ void AForm::execute(const Bureaucrat& executor) const
         throw NotSignedException();
     if (executor.getGrade() > gradeToExecute)
         throw GradeTooLowException();
-
-    executeAction();
 }
 
 const char* AForm::GradeTooHighException::what() const throw()

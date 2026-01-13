@@ -20,8 +20,9 @@ PresidentialPardonForm::operator=(const PresidentialPardonForm& other)
 
 PresidentialPardonForm::~PresidentialPardonForm() {}
 
-void PresidentialPardonForm::executeAction() const
+void PresidentialPardonForm::execute(const Bureaucrat& executor) const
 {
+    AForm::execute(executor);
     std::cout << target
               << " has been pardoned by Zaphod Beeblebrox."
               << std::endl;

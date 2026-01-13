@@ -8,8 +8,7 @@ ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm& other)
     : AForm(other), target(other.target)
 {}
 
-ShrubberyCreationForm&
-ShrubberyCreationForm::operator=(const ShrubberyCreationForm& other)
+ShrubberyCreationForm& ShrubberyCreationForm::operator=(const ShrubberyCreationForm& other)
 {
     if (this != &other)
         this->target = other.target;
@@ -18,8 +17,9 @@ ShrubberyCreationForm::operator=(const ShrubberyCreationForm& other)
 
 ShrubberyCreationForm::~ShrubberyCreationForm() {}
 
-void ShrubberyCreationForm::executeAction() const
+void ShrubberyCreationForm::execute(const Bureaucrat& executor) const
 {
+    AForm::execute(executor);
     std::ofstream file((target + "_shrubbery").c_str());
     if (!file)
         return;
@@ -32,7 +32,6 @@ void ShrubberyCreationForm::executeAction() const
         "  /********\\  \n"
         "      ||      \n"
         "      ||      \n";
-    
 
     file.close();
 }

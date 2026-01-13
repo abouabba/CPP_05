@@ -1,20 +1,19 @@
 #include "RobotomyRequestForm.hpp"
 #include <iostream>
-#include <cstdlib>  // rand
-#include <ctime>    // time
+#include <cstdlib>
+#include <ctime>
 
 RobotomyRequestForm::RobotomyRequestForm(const std::string& target)
     : AForm("RobotomyRequestForm", 72, 45), target(target)
 {
-    std::srand(std::time(NULL)); // seed random once
+    std::srand(std::time(NULL));
 }
 
 RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm& other)
     : AForm(other), target(other.target)
 {}
 
-RobotomyRequestForm&
-RobotomyRequestForm::operator=(const RobotomyRequestForm& other)
+RobotomyRequestForm& RobotomyRequestForm::operator=(const RobotomyRequestForm& other)
 {
     if (this != &other)
         this->target = other.target;
@@ -23,8 +22,9 @@ RobotomyRequestForm::operator=(const RobotomyRequestForm& other)
 
 RobotomyRequestForm::~RobotomyRequestForm() {}
 
-void RobotomyRequestForm::executeAction() const
+void RobotomyRequestForm::execute(const Bureaucrat& executor) const
 {
+    AForm::execute(executor);
     std::cout << "* DRRRRRRRRRR DRILLING NOISES *" << std::endl;
 
     if (std::rand() % 2)

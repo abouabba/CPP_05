@@ -25,9 +25,7 @@ class AForm
         int getGradeToSign() const;
         int getGradeToExecute() const;
         void beSigned(const Bureaucrat& b);
-        void execute(const Bureaucrat& executor) const;
-    protected:
-        virtual void executeAction() const = 0;
+        virtual void execute(const Bureaucrat& executor) const = 0;
 
         class GradeTooHighException : public std::exception
         {

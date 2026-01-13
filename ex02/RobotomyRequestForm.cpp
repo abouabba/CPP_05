@@ -22,8 +22,9 @@ RobotomyRequestForm& RobotomyRequestForm::operator=(const RobotomyRequestForm& o
 
 RobotomyRequestForm::~RobotomyRequestForm() {}
 
-void RobotomyRequestForm::executeAction() const
+void RobotomyRequestForm::execute(const Bureaucrat& executor) const
 {
+    AForm::execute(executor);
     std::cout << "* DRRRRRRRRRR DRILLING NOISES *" << std::endl;
 
     if (std::rand() % 2)
