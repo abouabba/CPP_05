@@ -16,6 +16,7 @@ class AForm
         const int gradeToExecute;
 
     public:
+        AForm();
         AForm(const std::string& name, int gradeSign, int gradeExecute);
         AForm(const AForm& other);
         AForm& operator=(const AForm& other);

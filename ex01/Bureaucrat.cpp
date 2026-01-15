@@ -1,5 +1,7 @@
 # include "Bureaucrat.hpp"
 
+Bureaucrat::Bureaucrat() : name(NULL), grade(0) {}
+
 Bureaucrat::Bureaucrat(const std::string name, int grade)
     : name(name), grade(grade) {
     if (grade <= 1)

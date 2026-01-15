@@ -1,15 +1,17 @@
 #include "Form.hpp"
 
+Form::Form() : name(NULL), isSigned(false), gradeToSign(), gradeToExecute(0) {}
+
 Form::Form(const std::string& name, int gradeSign, int gradeExecute)
-    : name(name),
-      isSigned(false),
-      gradeToSign(gradeSign),
-      gradeToExecute(gradeExecute)
+: name(name),
+isSigned(false),
+gradeToSign(gradeSign),
+gradeToExecute(gradeExecute)
 {
     if (gradeSign < 1 || gradeExecute < 1)
-        throw GradeTooHighException();
+    throw GradeTooHighException();
     if (gradeSign > 150 || gradeExecute > 150)
-        throw GradeTooLowException();
+    throw GradeTooLowException();
 }
 
 Form::Form(const Form& other)
