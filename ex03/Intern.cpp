@@ -5,11 +5,28 @@
 #include <iostream>
 
 Intern::Intern() {}
-Intern::Intern(const Intern& other) {}
-Intern& Intern::operator=(const Intern& other) { return *this; }
+Intern::Intern(const Intern& other) {
+    (void) other;
+}
+Intern& Intern::operator=(const Intern& other) { 
+    (void) other;
+    return *this; 
+}
 Intern::~Intern() {}
 
-AForm* Intern::makeForm(const std::string& name, const std::string& target)
+AForm* Intern::makeshrubbery(const std::string t) {
+    return new ShrubberyCreationForm(t);
+}
+
+AForm* Intern::makerobotomy(const std::string t) {
+            return new RobotomyRequestForm(t);
+}
+
+AForm* Intern::makepresidential(const std::string t) {
+            return new PresidentialPardonForm(t);
+}
+
+AForm* Intern::makeForm(const std::string name, const std::string target)
 {
     std::string forms[3] =
     {
@@ -18,17 +35,11 @@ AForm* Intern::makeForm(const std::string& name, const std::string& target)
         "presidential pardon"
     };
 
-    AForm* (*constructors[3])(const std::string&) =
+    AForm* (Intern::*constructors[3])(const std::string target) =
     {
-        [](const std::string& t) -> AForm* {
-            return new ShrubberyCreationForm(t);
-        },
-        [](const std::string& t) -> AForm* {
-            return new RobotomyRequestForm(t);
-        },
-        [](const std::string& t) -> AForm* {
-            return new PresidentialPardonForm(t);
-        }
+        &Intern::makeshrubbery,
+        &Intern::makerobotomy,
+        &Intern::makepresidential
     };
 
     for (int i = 0; i < 3; i++)
@@ -36,7 +47,7 @@ AForm* Intern::makeForm(const std::string& name, const std::string& target)
         if (name == forms[i])
         {
             std::cout << "Intern creates " << name << std::endl;
-            return constructors[i](target);
+            return (this->*constructors[i])(target);
         }
     }
 

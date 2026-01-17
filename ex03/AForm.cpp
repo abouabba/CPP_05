@@ -1,7 +1,7 @@
 #include "AForm.hpp"
 #include "Bureaucrat.hpp"
 
-AForm::AForm() : name(NULL), isSigned(false), gradeToSign(0), gradeToExecute(0) {}
+AForm::AForm() : name(""), isSigned(false), gradeToSign(0), gradeToExecute(0) {}
 
 AForm::AForm(const std::string& name, int gradeSign, int gradeExecute)
     : name(name),

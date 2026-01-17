@@ -1,6 +1,6 @@
 #include "Form.hpp"
 
-Form::Form() : name(NULL), isSigned(false), gradeToSign(), gradeToExecute(0) {}
+Form::Form() : name(""), isSigned(false), gradeToSign(), gradeToExecute(0) {}
 
 Form::Form(const std::string& name, int gradeSign, int gradeExecute)
 : name(name),

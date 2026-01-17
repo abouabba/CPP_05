@@ -23,8 +23,10 @@ void ShrubberyCreationForm::execute(const Bureaucrat& executor) const
 {
     AForm::execute(executor);
     std::ofstream file((target + "_shrubbery").c_str());
-    if (!file)
-        return;
+    if (!file) {
+        std::cout << "can't open file" << std::endl;
+        return ;
+    }
 
         file <<
         "      /\\      \n"

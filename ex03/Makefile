@@ -1,24 +1,26 @@
-CXX = c++
-XCFLAGS = -Wall -Wextra -Werror -std=c++98
+CXX     = c++
+CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 NAME = Form
-SRCS = AForm.cpp  Bureaucrat.cpp  main.cpp  ShrubberyCreationForm.cpp RobotomyRequestForm.cpp PresidentialPardonForm.cpp Intern.cpp
-HEADRS = Bureaucrat.hpp Form.hpp  ShrubberyCreationForm.hpp RobotomyRequestForm.hpp  PresidentialPardonForm.hpp Intern.hpp
-OBGS = ${SRCS:.cpp=.o}
+SRCS = AForm.cpp Bureaucrat.cpp Intern.cpp main.cpp \
+       PresidentialPardonForm.cpp RobotomyRequestForm.cpp ShrubberyCreationForm.cpp
+HEADERS = AForm.hpp Bureaucrat.hpp Intern.hpp \
+          PresidentialPardonForm.hpp RobotomyRequestForm.hpp ShrubberyCreationForm.hpp
+OBJS = $(SRCS:.cpp=.o)
 
-all: ${NAME}
+all: $(NAME)
 
-${NAME}: ${OBGS}
-	${CC} ${CFLAGS} -o ${NAME} ${OBGS}
+$(NAME): $(OBJS)
+	$(CXX) $(CXXFLAGS) -o $(NAME) $(OBJS)
 
-%.o: %.cpp ${HEADRS}
-	${CC} ${CFLAGS} -c $< -o $@
+%.o: %.cpp $(HEADERS)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	rm -rf ${OBGS}
+	rm -f $(OBJS)
 
 fclean: clean
-	rm -rf ${NAME}
+	rm -f $(NAME)
 
 re: fclean all
 
-.PHONY: clean
+.PHONY: all clean fclean re

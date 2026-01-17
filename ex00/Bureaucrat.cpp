@@ -1,6 +1,6 @@
 # include "Bureaucrat.hpp"
 
-Bureaucrat::Bureaucrat() : name(NULL), grade(0) {}
+Bureaucrat::Bureaucrat() : name(""), grade(0) {}
 
 Bureaucrat::Bureaucrat(const std::string name, int grade)
 	: name(name), grade(grade) {

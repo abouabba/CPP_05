@@ -1,7 +1,7 @@
 #include "Bureaucrat.hpp"
 #include "AForm.hpp"
 
-Bureaucrat::Bureaucrat() : name(NULL), grade(0) {}
+Bureaucrat::Bureaucrat() : name(""), grade(0) {}
 
 const char* Bureaucrat::GradeTooHighException::what() const throw()
 {
