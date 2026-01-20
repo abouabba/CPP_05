@@ -4,7 +4,7 @@
 
 int main()
 {
-    std::cout << "===== TEST 1: Successful signing =====" << std::endl;
+    std::cout << "===== TEST 1: Successful signing =====\n" << std::endl;
     try
     {
         Bureaucrat alice("Alice", 5);
@@ -22,7 +22,7 @@ int main()
         std::cout << "Exception caught in main: " << e.what() << std::endl;
     }
 
-    std::cout << "\n===== TEST 2: Failed signing (grade too low) =====" << std::endl;
+    std::cout << "\n\n\n===== TEST 2: Failed signing (grade too low) =====\n" << std::endl;
     try
     {
         Bureaucrat bob("Bob", 50);
@@ -40,7 +40,7 @@ int main()
         std::cout << "Exception caught in main: " << e.what() << std::endl;
     }
 
-    std::cout << "\n===== TEST 3: Invalid form grades =====" << std::endl;
+    std::cout << "\n\n\n===== TEST 3: Invalid form grades =====\n" << std::endl;
     try
     {
         Form invalid("InvalidForm", 0, 200);

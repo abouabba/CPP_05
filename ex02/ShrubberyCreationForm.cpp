@@ -25,16 +25,17 @@ void ShrubberyCreationForm::execute(const Bureaucrat& executor) const
     AForm::execute(executor);
     std::ofstream file((target + "_shrubbery").c_str());
     if (!file)
-        return;
+        return ;
 
-        file <<
-        "      /\\      \n"
-        "     /**\\     \n"
-        "    /****\\    \n"
-        "   /******\\   \n"
-        "  /********\\  \n"
-        "      ||      \n"
-        "      ||      \n";
+    file <<
+    "      /\\      \n"
+    "     /**\\     \n"
+    "    /****\\    \n"
+    "   /******\\   \n"
+    "  /********\\  \n"
+    "      ||      \n"
+    "      ||      \n"
+    "      ||      \n";
 
     file.close();
 }

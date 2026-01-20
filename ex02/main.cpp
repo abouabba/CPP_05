@@ -15,6 +15,7 @@ int main()
         std::cout << shrub << std::endl;
         boss.signForm(shrub);
         boss.executeForm(shrub);
+        std::cout << shrub << std::endl;
     }
     catch (std::exception &e)
     {
@@ -57,7 +58,7 @@ int main()
         Bureaucrat boss("Boss", 1);
         ShrubberyCreationForm shrub("garden");
 
-        boss.executeForm(shrub); // should throw
+        boss.executeForm(shrub);
     }
     catch (std::exception &e)
     {
@@ -70,8 +71,8 @@ int main()
         Bureaucrat low("LowGuy", 150);
         RobotomyRequestForm robot("Marvin");
 
-        low.signForm(robot);      // should fail
-        low.executeForm(robot);   // should fail
+        low.signForm(robot);
+        low.executeForm(robot);
     }
     catch (std::exception &e)
     {

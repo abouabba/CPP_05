@@ -7,9 +7,7 @@ RobotomyRequestForm::RobotomyRequestForm() {}
 
 RobotomyRequestForm::RobotomyRequestForm(const std::string& target)
     : AForm("RobotomyRequestForm", 72, 45), target(target)
-{
-    std::srand(std::time(NULL));
-}
+{}
 
 RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm& other)
     : AForm(other), target(other.target)
@@ -26,6 +24,7 @@ RobotomyRequestForm::~RobotomyRequestForm() {}
 
 void RobotomyRequestForm::execute(const Bureaucrat& executor) const
 {
+    std::srand(std::time(NULL));
     AForm::execute(executor);
     std::cout << "* DRRRRRRRRRR DRILLING NOISES *" << std::endl;
 
