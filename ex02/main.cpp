@@ -31,53 +31,36 @@ int main()
         std::cout << robot << std::endl;
         boss.signForm(robot);
         boss.executeForm(robot);
+        boss.executeForm(robot);
+        boss.executeForm(robot);
+        boss.executeForm(robot);
+        boss.executeForm(robot);
+        boss.executeForm(robot);
+        boss.executeForm(robot);
+        boss.executeForm(robot);
+        boss.executeForm(robot);
+        boss.executeForm(robot);
+        boss.executeForm(robot);
+        boss.executeForm(robot);
     }
     catch (std::exception &e)
     {
         std::cout << "Exception: " << e.what() << std::endl;
     }
 
-    std::cout << "\n========== TEST 3: Presidential Pardon ==========" << std::endl;
-    try
-    {
-        Bureaucrat boss("Boss", 1);
-        PresidentialPardonForm pardon("Ford Prefect");
+    // std::cout << "\n========== TEST 3: Presidential Pardon ==========" << std::endl;
+    // try
+    // {
+    //     Bureaucrat boss("Boss", 1);
+    //     PresidentialPardonForm pardon("Ford Prefect");
 
-        std::cout << pardon << std::endl;
-        boss.signForm(pardon);
-        boss.executeForm(pardon);
-    }
-    catch (std::exception &e)
-    {
-        std::cout << "Exception: " << e.what() << std::endl;
-    }
-
-    std::cout << "\n========== TEST 4: Execute without signing ==========" << std::endl;
-    try
-    {
-        Bureaucrat boss("Boss", 1);
-        ShrubberyCreationForm shrub("garden");
-
-        boss.executeForm(shrub);
-    }
-    catch (std::exception &e)
-    {
-        std::cout << "Exception: " << e.what() << std::endl;
-    }
-
-    std::cout << "\n========== TEST 5: Low grade ==========" << std::endl;
-    try
-    {
-        Bureaucrat low("LowGuy", 150);
-        RobotomyRequestForm robot("Marvin");
-
-        low.signForm(robot);
-        low.executeForm(robot);
-    }
-    catch (std::exception &e)
-    {
-        std::cout << "Exception: " << e.what() << std::endl;
-    }
-
-    return 0;
+    //     std::cout << pardon << std::endl;
+    //     boss.signForm(pardon);
+    //     boss.executeForm(pardon);
+    // }
+    // catch (std::exception &e)
+    // {
+    //     std::cout << "Exception: " << e.what() << std::endl;
+    // }
+    // return 0;
 }

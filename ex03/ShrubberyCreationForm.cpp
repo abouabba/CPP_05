@@ -3,17 +3,17 @@
 ShrubberyCreationForm::ShrubberyCreationForm() {}
 
 ShrubberyCreationForm::ShrubberyCreationForm(const std::string& target)
-    : AForm("ShrubberyCreationForm", 145, 137), target(target)
+    : AForm("ShrubberyCreationForm", 145, 137, target)
 {}
 
 ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm& other)
-    : AForm(other), target(other.target)
+    : AForm(other)
 {}
 
 ShrubberyCreationForm& ShrubberyCreationForm::operator=(const ShrubberyCreationForm& other)
 {
     if (this != &other)
-        this->target = other.target;
+        AForm::operator=(other);
     return *this;
 }
 
@@ -22,7 +22,7 @@ ShrubberyCreationForm::~ShrubberyCreationForm() {}
 void ShrubberyCreationForm::execute(const Bureaucrat& executor) const
 {
     AForm::execute(executor);
-    std::ofstream file((target + "_shrubbery").c_str());
+    std::ofstream file((getTarget() + "_shrubbery").c_str());
     if (!file) {
         std::cout << "can't open file" << std::endl;
         return ;

@@ -14,16 +14,20 @@ Intern& Intern::operator=(const Intern& other) {
 }
 Intern::~Intern() {}
 
-AForm* Intern::makeshrubbery(const std::string t) {
+AForm* makeshrubbery(const std::string t) {
     return new ShrubberyCreationForm(t);
 }
 
-AForm* Intern::makerobotomy(const std::string t) {
+AForm* makerobotomy(const std::string t) {
             return new RobotomyRequestForm(t);
 }
 
-AForm* Intern::makepresidential(const std::string t) {
+AForm* makepresidential(const std::string t) {
             return new PresidentialPardonForm(t);
+}
+
+const char * fieldmakeform::what() const throw() {
+    return "Intern cannot create form";
 }
 
 AForm* Intern::makeForm(const std::string name, const std::string target)
@@ -35,11 +39,11 @@ AForm* Intern::makeForm(const std::string name, const std::string target)
         "presidential pardon"
     };
 
-    AForm* (Intern::*constructors[3])(const std::string target) =
+    AForm* (*constructors[3])(const std::string target) =
     {
-        &Intern::makeshrubbery,
-        &Intern::makerobotomy,
-        &Intern::makepresidential
+        &makeshrubbery,
+        &makerobotomy,
+        &makepresidential
     };
 
     for (int i = 0; i < 3; i++)
@@ -47,10 +51,9 @@ AForm* Intern::makeForm(const std::string name, const std::string target)
         if (name == forms[i])
         {
             std::cout << "Intern creates " << name << std::endl;
-            return (this->*constructors[i])(target);
+            return (*constructors[i])(target);
         }
     }
 
-    std::cout << "Intern cannot create form: " << name << std::endl;
-    return NULL;
+    throw fieldmakeform();
 }

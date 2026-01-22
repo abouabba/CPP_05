@@ -14,10 +14,11 @@ class AForm
         bool isSigned;
         const int gradeToSign;
         const int gradeToExecute;
+        const std::string target;
 
     public:
         AForm();
-        AForm(const std::string& name, int gradeSign, int gradeExecute);
+        AForm(const std::string& name, int gradeSign, int gradeExecute, const std::string target);
         AForm(const AForm& other);
         AForm& operator=(const AForm& other);
         virtual ~AForm();
@@ -25,6 +26,7 @@ class AForm
         bool getIsSigned() const;
         int getGradeToSign() const;
         int getGradeToExecute() const;
+        std::string getTarget() const;
         void beSigned(const Bureaucrat& b);
         virtual void execute(const Bureaucrat& executor) const = 0;
 

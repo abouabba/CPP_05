@@ -3,29 +3,17 @@
 
 PresidentialPardonForm::PresidentialPardonForm() {}
 
-PresidentialPardonForm::PresidentialPardonForm(const std::string& target)
-    : AForm("PresidentialPardonForm", 25, 5), target(target)
-{}
+PresidentialPardonForm::PresidentialPardonForm(const std::string& target) : AForm("PresidentialPardonForm", 25, 5, target) {}
 
-PresidentialPardonForm::PresidentialPardonForm(
-    const PresidentialPardonForm& other)
-    : AForm(other), target(other.target)
-{}
+PresidentialPardonForm::PresidentialPardonForm(const PresidentialPardonForm& other) : AForm(other) {}
 
-PresidentialPardonForm&
-PresidentialPardonForm::operator=(const PresidentialPardonForm& other)
-{
-    if (this != &other)
-        this->target = other.target;
-    return *this;
-}
+PresidentialPardonForm& PresidentialPardonForm::operator=(const PresidentialPardonForm& other) { if (this != &other) AForm::operator=(other); return *this;}
 
 PresidentialPardonForm::~PresidentialPardonForm() {}
 
-void PresidentialPardonForm::execute(const Bureaucrat& executor) const
-{
+void PresidentialPardonForm::execute(const Bureaucrat& executor) const {
     AForm::execute(executor);
-    std::cout << target
+    std::cout << getTarget()
               << " has been pardoned by Zaphod Beeblebrox."
               << std::endl;
 }

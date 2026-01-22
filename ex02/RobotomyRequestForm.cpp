@@ -6,17 +6,17 @@
 RobotomyRequestForm::RobotomyRequestForm() {}
 
 RobotomyRequestForm::RobotomyRequestForm(const std::string& target)
-    : AForm("RobotomyRequestForm", 72, 45), target(target)
+    : AForm("RobotomyRequestForm", 72, 45, target)
 {}
 
 RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm& other)
-    : AForm(other), target(other.target)
+    : AForm(other)
 {}
 
 RobotomyRequestForm& RobotomyRequestForm::operator=(const RobotomyRequestForm& other)
 {
     if (this != &other)
-        this->target = other.target;
+        AForm::operator=(other);
     return *this;
 }
 
@@ -27,9 +27,11 @@ void RobotomyRequestForm::execute(const Bureaucrat& executor) const
     std::srand(std::time(NULL));
     AForm::execute(executor);
     std::cout << "* DRRRRRRRRRR DRILLING NOISES *" << std::endl;
+    static int rand = std::rand();
 
-    if (std::rand() % 2)
-        std::cout << target << " has been robotomized successfully 🤖" << std::endl;
+    if (rand % 2)
+        std::cout << getTarget() << " has been robotomized successfully 🤖" << std::endl;
     else
-        std::cout << "Robotomy failed on " << target << std::endl;
+        std::cout << "Robotomy failed on " << getTarget() << std::endl;
+    rand++;
 }

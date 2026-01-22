@@ -3,11 +3,12 @@
 
 AForm::AForm() : name(""), isSigned(false), gradeToSign(0), gradeToExecute(0) {}
 
-AForm::AForm(const std::string& name, int gradeSign, int gradeExecute)
+AForm::AForm(const std::string& name, int gradeSign, int gradeExecute, const std::string target)
     : name(name),
       isSigned(false),
       gradeToSign(gradeSign),
-      gradeToExecute(gradeExecute)
+      gradeToExecute(gradeExecute),
+      target(target)
 {
     if (gradeSign < 1 || gradeExecute < 1)
         throw GradeTooHighException();
@@ -19,7 +20,8 @@ AForm::AForm(const AForm& other)
     : name(other.name),
       isSigned(other.isSigned),
       gradeToSign(other.gradeToSign),
-      gradeToExecute(other.gradeToExecute)
+      gradeToExecute(other.gradeToExecute),
+      target(other.target)
 {}
 
 AForm& AForm::operator=(const AForm& other)
@@ -47,6 +49,9 @@ int AForm::getGradeToExecute() const {
     return gradeToExecute;
 }
 
+std::string AForm::getTarget() const {
+    return target;
+}
 void AForm::beSigned(const Bureaucrat& b)
 {
     if (b.getGrade() > gradeToSign)
