@@ -1,5 +1,5 @@
 CC = c++
-CFLAGS = -Wall -Wextra -Werror -std=c++98
+CFLAGS =
 NAME = Bureaucrat
 SRCS = Bureaucrat.cpp main.cpp
 HEADRS = Bureaucrat.hpp

@@ -5,7 +5,7 @@ int main()
 {
     try
     {
-        Bureaucrat a("Bouazza", 2);
+        Bureaucrat a("Bouazza", 160);
         std::cout << a << std::endl;
 
         a.incrementGrade();
