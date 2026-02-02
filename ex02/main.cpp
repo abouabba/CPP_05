@@ -48,19 +48,19 @@ int main()
         std::cout << "Exception: " << e.what() << std::endl;
     }
 
-    // std::cout << "\n========== TEST 3: Presidential Pardon ==========" << std::endl;
-    // try
-    // {
-    //     Bureaucrat boss("Boss", 1);
-    //     PresidentialPardonForm pardon("Ford Prefect");
+    std::cout << "\n========== TEST 3: Presidential Pardon ==========" << std::endl;
+    try
+    {
+        Bureaucrat boss("Boss", 1);
+        PresidentialPardonForm pardon("Ford Prefect");
 
-    //     std::cout << pardon << std::endl;
-    //     boss.signForm(pardon);
-    //     boss.executeForm(pardon);
-    // }
-    // catch (std::exception &e)
-    // {
-    //     std::cout << "Exception: " << e.what() << std::endl;
-    // }
-    // return 0;
+        std::cout << pardon << std::endl;
+        boss.signForm(pardon);
+        boss.executeForm(pardon);
+    }
+    catch (std::exception &e)
+    {
+        std::cout << "Exception: " << e.what() << std::endl;
+    }
+    return 0;
 }
