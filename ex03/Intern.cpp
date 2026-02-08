@@ -19,11 +19,11 @@ AForm* makeshrubbery(const std::string t) {
 }
 
 AForm* makerobotomy(const std::string t) {
-            return new RobotomyRequestForm(t);
+    return new RobotomyRequestForm(t);
 }
 
 AForm* makepresidential(const std::string t) {
-            return new PresidentialPardonForm(t);
+    return new PresidentialPardonForm(t);
 }
 
 const char * fieldmakeform::what() const throw() {
